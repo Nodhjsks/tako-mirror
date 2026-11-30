@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしの4つの窓</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="#/">🪟 わたしの4つの窓</a></header>
+
+  <p id="offline" class="warn" hidden>
+    Firebase につながっていません。js/config.js の databaseURL が「Realtime Database」の画面のURLと同じか、Realtime Database を作成したかを確認してください。
+  </p>
+
+  <!-- 自分の画面 -->
+  <main id="owner" hidden>
+    <section class="card">
+      <h2>1. 自分から見た自分（5つまで）</h2>
+      <div id="self"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. 場面ごとに、友達へリンクを送る</h2>
+      <input id="sceneName" placeholder="場面の名前（例：サークル）">
+      <input id="ownerName" placeholder="友達に見えるあなたの名前">
+      <button class="primary" onclick="addScene()">リンクを作る</button>
+      <ul id="sceneList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>3. 4つの窓</h2>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <!-- 友達が答える画面 -->
+  <main id="friend" class="card" hidden></main>
+
+  <!-- 言葉の詳しい説明と経験メモ -->
+  <dialog id="dialog">
+    <div id="dialogBody"></div>
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
